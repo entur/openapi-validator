@@ -26,5 +26,5 @@ jobs:
       packages: read
       pull-requests: write
       security-events: write
-    uses: entur/gha-security/.github/workflows/code-scan.yml@0962fb4f3f9004eeaea88582db8639e140ec6fda # v2.17.1
+    uses: entur/gha-security/.github/workflows/code-scan.yml@7394713c33c9be7a83918d04ac95544891301557 # v2.18.0
     secrets: inherit
