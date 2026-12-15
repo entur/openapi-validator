@@ -16,21 +16,29 @@ const LOCKFILE = process.env.LOCKFILE ?? "crates/gui/frontend/pnpm-lock.yaml";
 const REGISTRY = "https://registry.npmjs.org";
 const CONCURRENCY = 8;
 
-function addedSpecs() {
-  const diff = execFileSync(
-    "git",
-    ["diff", `${BASE_REF}...HEAD`, "--", LOCKFILE],
-    { encoding: "utf8" },
+function packageSpecs(ref) {
+  const lockfile = execFileSync("git", ["show", `${ref}:${LOCKFILE}`], {
+    encoding: "utf8",
+  });
+  // Lockfile v9 lists resolved versions under packages.
+  const packages = lockfile.match(/^packages:\r?\n([\s\S]*?)(?=^\S|(?![\s\S]))/m)?.[1] ?? "";
+  const keys = /^  '?((?:@[^@/'()]+\/)?[^@/'()\s]+)@(\d[^'()\s]*)'?:/gm;
+  return new Map(
+    Array.from(packages.matchAll(keys), ([, name, version]) => [
+      `${name}@${version}`,
+      { name, version },
+    ]),
   );
-  // Lockfile v9 keys are `name@version` (packages) or `name@version(peers)`
-  // (snapshots). Match added lines, capture name + a semver-shaped version.
-  const re = /^\+\s+'?((?:@[^@/'()]+\/)?[^@/'()]+)@(\d[^'()\s]*)'?:/;
-  const specs = new Map();
-  for (const line of diff.split("\n")) {
-    const m = line.match(re);
-    if (m) specs.set(`${m[1]}@${m[2]}`, { name: m[1], version: m[2] });
-  }
-  return [...specs.values()];
+}
+
+function addedSpecs() {
+  const base = execFileSync("git", ["merge-base", BASE_REF, "HEAD"], {
+    encoding: "utf8",
+  }).trim();
+  const previous = packageSpecs(base);
+  return Array.from(packageSpecs("HEAD"))
+    .filter(([key]) => !previous.has(key))
+    .map(([, spec]) => spec);
 }
 
 async function publishedAt({ name, version }) {
