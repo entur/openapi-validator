@@ -1,9 +1,9 @@
 cask "oav-gui" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.0"
-  sha256 arm:   "1091c36dc9bc64a9bd113f14c5024f42da31fde48e0a819541fbcc2acd7b6c47",
-         intel: "3d1f36d4d8e77681cc78a68b0ce9fd07aa1fcf7420745827ec7ab89fedc0e4dc"
+  version "0.1.1"
+  sha256 arm:   "c73780efaea3142e4eead3b28f534c7b14e31d8a0f4974bed9cb5582dfd7ddd1",
+         intel: "e7b893b975ba3ae0bf48897fd1c9f6b80a2ca0d784754110b90c8e100debc5a6"
 
   # version and sha256 values are updated automatically by .github/workflows/release.yml on each gui release.
 
