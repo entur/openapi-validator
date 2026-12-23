@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/entur/openapi-validator/compare/gui-v0.1.0...gui-v0.1.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **gui:** bump brace-expansion to patch DoS advisory ([f86a3d5](https://github.com/entur/openapi-validator/commit/f86a3d5a4298a75e90eeecb1cacb691810acd678))
+* **gui:** patch dompurify security alerts ([#102](https://github.com/entur/openapi-validator/issues/102)) ([69961e1](https://github.com/entur/openapi-validator/commit/69961e104c885692c814d9ca282db72a70bb8de5))
+
 ## [0.1.0](https://github.com/entur/openapi-validator/compare/gui-v0.1.0...gui-v0.1.0) (2026-07-17)
 
 
